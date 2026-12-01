@@ -36,7 +36,6 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Project     : Karthik's Identity & SecOps Toolkit
     Module      : ExchangeOnlineManagement v3 (Connect-IPPSSession)
     Role        : Compliance Administrator, Compliance Data Administrator, or Global Reader
     Licence     : Microsoft 365 E3 for Exchange/SharePoint/OneDrive DLP; E5 (or E5 Compliance) for Teams and Endpoint DLP
