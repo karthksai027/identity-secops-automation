@@ -3,7 +3,7 @@
     Finds inactive Entra ID members and guests using sign-in activity, including guests who never accepted their invitation.
 
 .DESCRIPTION
-    Supports the SC-300 identity governance objectives (access reviews, guest lifecycle).
+    I use this for guest clean-up and to prepare the quarterly access review.
     For each user the script takes the most recent of the interactive, non-interactive and
     last successful sign-in timestamps and flags:
 
