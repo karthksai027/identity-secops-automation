@@ -39,7 +39,6 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Project     : Karthik's Identity & SecOps Toolkit
     Module      : Microsoft.Graph.Authentication
     Scopes      : SecurityIncident.Read.All
     Role        : Security Reader (or Security Operator)
