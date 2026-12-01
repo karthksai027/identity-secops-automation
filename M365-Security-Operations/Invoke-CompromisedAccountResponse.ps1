@@ -62,7 +62,6 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Project     : Karthik's Identity & SecOps Toolkit
     Module      : Microsoft.Graph.Authentication (+ ExchangeOnlineManagement, ActiveDirectory optional)
     Scopes      : User.ReadWrite.All, AuditLog.Read.All, UserAuthenticationMethod.Read.All,
                   RoleManagement.Read.Directory, IdentityRiskyUser.ReadWrite.All
