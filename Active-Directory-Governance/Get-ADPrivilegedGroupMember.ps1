@@ -37,7 +37,6 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Project     : Karthik's Identity & SecOps Toolkit
     Permissions : Read access to groups and users. Enterprise/Schema Admins are read from the
                   forest root domain, so the account needs read access there too.
     Module      : ActiveDirectory (RSAT)
