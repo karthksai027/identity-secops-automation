@@ -3,8 +3,8 @@
     Audits Entra ID tenant-wide identity security settings against Microsoft recommended practice and returns a pass/fail scorecard.
 
 .DESCRIPTION
-    A quick, repeatable tenant health check covering the settings an identity engineer is
-    expected to know (SC-300 and Microsoft Secure Score identity controls):
+    A quick, repeatable tenant health check of the identity settings I look at most
+    (roughly the identity controls in Microsoft Secure Score):
 
       Access         : Security defaults vs Conditional Access, Global Administrator count
       Authentication : Weak methods (SMS / voice) enabled, FIDO2 / passkeys available,
