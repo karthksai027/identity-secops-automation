@@ -29,7 +29,6 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Project     : Karthik's Identity & SecOps Toolkit
     Module      : Microsoft.Graph.Authentication
     Scopes      : ThreatHunting.Read.All
     Role        : Security Reader
