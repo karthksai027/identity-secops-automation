@@ -40,7 +40,6 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Project     : Karthik's Identity & SecOps Toolkit
     Permissions : Read access to users, computers, groups and the domain object.
     Module      : ActiveDirectory (RSAT)
 
