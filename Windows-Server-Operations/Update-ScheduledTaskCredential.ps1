@@ -39,7 +39,6 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Project     : Karthik's Identity & SecOps Toolkit
     Permissions : Local administrator on the target computer.
     Module      : ScheduledTasks (built in to Windows 8 / Server 2012 and later)
 
