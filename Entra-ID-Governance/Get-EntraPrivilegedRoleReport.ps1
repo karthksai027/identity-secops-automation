@@ -179,7 +179,8 @@ $report = foreach ($e in $entries) {
         if ($u.PSObject.Properties.Name -contains 'signInActivity' -and $u.signInActivity) {
             $dates = @($u.signInActivity.lastSignInDateTime, $u.signInActivity.lastNonInteractiveSignInDateTime) |
                      Where-Object { $_ } | ForEach-Object { [datetime]$_ }
-            if ($dates) { $lastSignIn = ($dates | Measure-Object -Maximum).Maximum }
+            # Sort instead of Measure-Object -Maximum: Windows PowerShell 5.1 can't measure DateTime values
+            if ($dates) { $lastSignIn = $dates | Sort-Object -Descending | Select-Object -First 1 }
         }
 
         if ($userType -eq 'Guest') { $findings.Add('Guest holds a directory role') }
