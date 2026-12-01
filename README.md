@@ -45,6 +45,8 @@ All of these are read-only except `Update-ScheduledTaskCredential.ps1`, which su
 
 Written while studying for SC-300 and SC-200. Most of it came out of a 30-day Microsoft 365 E5 trial and my own lab. **Not run in production. Test before you trust them.**
 
+A lot of this section was written with help from AI assistants while I was studying. I've run it in the lab, but treat it as study material rather than finished tools.
+
 | Folder | What's in it |
 |---|---|
 | `SC-200-Threat-Hunting/` | 16 KQL hunting queries for Sentinel and Defender XDR (password spray, MFA fatigue, risky consent, Kerberoasting and more). See its own README. |
