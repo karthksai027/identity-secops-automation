@@ -62,7 +62,6 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Project     : Karthik's Identity & SecOps Toolkit
     Module      : none (Windows PowerShell 5.1 and PowerShell 7)
     Permissions : none, runs entirely offline
 
