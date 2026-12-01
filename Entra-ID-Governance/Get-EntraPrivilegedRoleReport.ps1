@@ -3,8 +3,7 @@
     Reports every Entra ID directory role assignment (active and PIM-eligible) and flags privileged-access risks.
 
 .DESCRIPTION
-    Covers the SC-300 "plan and implement privileged access" objective. For every role
-    assignment the script records the principal, the role, whether the role is highly
+    For every role assignment the script records the principal, the role, whether the role is highly
     privileged, and how it is held:
 
       Permanent      : standing active assignment
