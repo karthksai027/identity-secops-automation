@@ -38,7 +38,6 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Project     : Karthik's Identity & SecOps Toolkit
     Permissions : Local administrator on target machines; read access to computer objects in AD.
     Requires    : WinRM enabled on targets (Enable-PSRemoting or GPO), TCP 5985/5986 open.
     Module      : ActiveDirectory (RSAT)
