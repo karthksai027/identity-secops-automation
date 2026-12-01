@@ -37,7 +37,6 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Project     : Karthik's Identity & SecOps Toolkit
     Permissions : Read access to user objects (Domain Users is sufficient).
     Module      : ActiveDirectory (RSAT)
 
