@@ -3,8 +3,8 @@
     Incident response playbook for a suspected compromised Entra ID account: collect evidence, then (optionally) contain.
 
 .DESCRIPTION
-    Implements the first hour of a Microsoft-aligned compromised-account response
-    (SC-200: "respond to identity threats"). Safe by default: without switches it only
+    The first hour of a compromised-account response, as a script I can run instead of
+    working from a checklist. Safe by default: without switches it only
     collects evidence.
 
     Evidence (always, read-only) - saved as JSON in a case folder:
