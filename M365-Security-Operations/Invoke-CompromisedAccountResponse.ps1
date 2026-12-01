@@ -151,7 +151,9 @@ $caseDir = Join-Path $CaseRoot ("{0:yyyyMMdd_HHmm}_{1}" -f (Get-Date), ($UserPri
 New-Item -Path $caseDir -ItemType Directory -Force -WhatIf:$false | Out-Null
 
 # ================= EVIDENCE =================
-$user = Invoke-MgGraphRequest -Method GET -OutputType PSObject -Uri ("$base/users/$UserPrincipalName`?`$select=" +
+# URL-encode the UPN: guest UPNs contain '#EXT#', and an unencoded '#' truncates the request URL
+$upnEncoded = [uri]::EscapeDataString($UserPrincipalName)
+$user = Invoke-MgGraphRequest -Method GET -OutputType PSObject -Uri ("$base/users/$upnEncoded`?`$select=" +
     'id,displayName,userPrincipalName,accountEnabled,onPremisesSyncEnabled,onPremisesSamAccountName,onPremisesDomainName,createdDateTime,lastPasswordChangeDateTime,signInActivity')
 Save-Evidence 'user' $user
 Write-Action 'Collect user profile' 'OK' "Synced=$([bool]$user.onPremisesSyncEnabled) Enabled=$($user.accountEnabled)"
