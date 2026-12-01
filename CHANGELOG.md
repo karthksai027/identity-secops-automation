@@ -4,6 +4,8 @@ Notable changes to this repo. Newest first.
 
 ## 2026-12-01
 
+- README: noted that much of the lab / SC-200 section was written with AI assistance.
+- Reworded script help that read like exam objectives; it now says what I use each script for.
 - Fixed `Get-EntraStaleAccount` and `Get-EntraPrivilegedRoleReport` failing on Windows PowerShell 5.1 when working out the last sign-in date (`Measure-Object -Maximum` does not accept dates there).
 - Fixed `Invoke-CompromisedAccountResponse` failing to look up guest accounts: the `#EXT#` in the UPN is now URL-encoded.
 - `Update-ScheduledTaskCredential` now stops with a clear message if the credential prompt is cancelled.
