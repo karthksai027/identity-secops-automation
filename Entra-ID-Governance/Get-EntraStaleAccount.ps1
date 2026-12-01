@@ -113,7 +113,8 @@ $report = foreach ($u in $users) {
             $u.signInActivity.lastNonInteractiveSignInDateTime
             $u.signInActivity.lastSuccessfulSignInDateTime
         ) | Where-Object { $_ } | ForEach-Object { [datetime]$_ }
-        if ($dates) { $last = ($dates | Measure-Object -Maximum).Maximum }
+        # Sort instead of Measure-Object -Maximum: Windows PowerShell 5.1 can't measure DateTime values
+        if ($dates) { $last = $dates | Sort-Object -Descending | Select-Object -First 1 }
     }
     $created = if ($u.createdDateTime) { [datetime]$u.createdDateTime } else { $null }
 
