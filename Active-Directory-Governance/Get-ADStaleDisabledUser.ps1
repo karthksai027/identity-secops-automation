@@ -31,7 +31,6 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Project     : Karthik's Identity & SecOps Toolkit
     Permissions : Read access to user objects.
     Module      : ActiveDirectory (RSAT)
 

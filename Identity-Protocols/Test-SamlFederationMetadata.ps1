@@ -48,7 +48,6 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Project     : Karthik's Identity & SecOps Toolkit
     Module      : none (Windows PowerShell 5.1 and PowerShell 7)
     Network     : HTTPS to the metadata URL (not needed with -Path)
     Permissions : none, metadata is public by design

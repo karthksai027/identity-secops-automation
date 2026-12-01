@@ -44,7 +44,6 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Project     : Karthik's Identity & SecOps Toolkit
     Module      : Microsoft.Graph.Authentication
     Scopes      : Report  -> AuditLog.Read.All, UserAuthenticationMethod.Read.All
                   PerUser -> User.Read.All, UserAuthenticationMethod.Read.All, RoleManagement.Read.Directory

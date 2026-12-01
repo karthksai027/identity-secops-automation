@@ -35,7 +35,6 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Project     : Karthik's Identity & SecOps Toolkit
     Module      : ExchangeOnlineManagement (v3)
     Role        : Global Reader, Security Reader or Exchange View-Only Organization Management
 

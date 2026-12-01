@@ -34,7 +34,6 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Project     : Karthik's Identity & SecOps Toolkit
     Module      : Microsoft.Graph.Authentication
     Scopes      : DeviceManagementManagedDevices.Read.All (+ DeviceManagementServiceConfig.Read.All for -IncludeAutopilot)
     Role        : Intune Administrator (read), Global Reader, or an Intune RBAC read-only role

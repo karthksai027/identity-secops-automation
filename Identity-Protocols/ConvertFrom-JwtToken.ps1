@@ -50,7 +50,6 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Project     : Karthik's Identity & SecOps Toolkit
     Module      : none (works on Windows PowerShell 5.1 and PowerShell 7)
     Network     : only with -VerifySignature and no -JwksPath (HTTPS to the token issuer)
     Permissions : none

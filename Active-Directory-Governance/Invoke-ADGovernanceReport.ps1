@@ -37,7 +37,6 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Project     : Karthik's Identity & SecOps Toolkit
     Permissions : Read access to AD users, computers and groups.
     Module      : ActiveDirectory (RSAT)
 

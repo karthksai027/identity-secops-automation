@@ -34,7 +34,6 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Project     : Karthik's Identity & SecOps Toolkit
     Module      : Microsoft.Graph.Authentication
     Scopes      : Application.Read.All
     Entra role  : Global Reader or Application Administrator (read)
