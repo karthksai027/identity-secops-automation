@@ -84,6 +84,7 @@ try {
 
     if ($PSCmdlet.ParameterSetName -eq 'Password' -and $Credential -eq [System.Management.Automation.PSCredential]::Empty) {
         $Credential = Get-Credential -Message "Run-as account for task(s) '$TaskName'"
+        if (-not $Credential) { throw 'No credential entered. No tasks were changed.' }
     }
 
     foreach ($task in $tasks) {
