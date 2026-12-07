@@ -1,6 +1,6 @@
 // =====================================================================================
 // Title       : Kerberoasting - burst of RC4 service ticket requests from one account
-// Author      : Karthik (github.com/karthksai027) - Karthik's Identity & SecOps Toolkit
+// Author      : Karthik (github.com/karthksai027)
 // MITRE ATT&CK: T1558.003 Steal or Forge Kerberos Tickets: Kerberoasting
 // Data source : SecurityEvent (domain controllers, Event ID 4769) via Azure Monitor Agent
 //               with "Common" or "All Events" collection. Microsoft Defender for Identity also
@@ -19,7 +19,7 @@ SecurityEvent
 | where TicketEncryptionType == "0x17"          // RC4-HMAC
 | where Status == "0x0"                         // ticket issued
 | where ServiceName !endswith "$" and ServiceName !~ "krbtgt"
-| where TargetUserName !endswith "$"            // ignore computer accounts
+| where TargetUserName !contains "$@"           // ignore computer accounts (4769 logs them as HOST$@DOMAIN)
 | summarize
     DistinctServices = dcount(ServiceName),
     Services = make_set(ServiceName, 50),
