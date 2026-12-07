@@ -2,7 +2,7 @@
 
 These are the Microsoft Sentinel and Defender XDR queries I wrote while studying for SC-200. Each one goes after an attack I'd actually expect to see against a hybrid Active Directory and Entra ID environment: someone spraying passwords, spamming MFA prompts, sneaking an app consent through, or hiding mail with an inbox rule.
 
-Every file starts with a short header: what it looks for, the MITRE ATT&CK technique, which table it needs, how to tune it, and what to do if it fires. I checked each query with the Kusto parser against the columns of the tables it uses.
+Every file starts with a short header: what it looks for, the MITRE ATT&CK technique, which table it needs, how to tune it, and what to do if it fires. I checked each query against the columns of the tables it uses. `SecurityEvent` has no columns for some Kerberos fields (ticket encryption type, pre-auth type), so the Kerberos queries read those from the event XML.
 
 ## The queries
 
@@ -17,6 +17,7 @@ Every file starts with a short header: what it looks for, the MITRE ATT&CK techn
 | [`Identity/oauth_consent_grant.kql`](Identity/oauth_consent_grant.kql) | T1528 | AuditLogs | A user or admin granting an app permission to read mail, files or the directory |
 | [`Identity/mfa_method_registered_from_new_ip.kql`](Identity/mfa_method_registered_from_new_ip.kql) | T1098.005 | AuditLogs, SigninLogs | A new MFA method registered from an IP that user has never signed in from |
 | [`Endpoint/kerberoasting_rc4_service_tickets.kql`](Endpoint/kerberoasting_rc4_service_tickets.kql) | T1558.003 | SecurityEvent (4769) | One account asking for a burst of RC4 service tickets, the usual Kerberoasting pattern |
+| [`Endpoint/asrep_roasting_no_preauth.kql`](Endpoint/asrep_roasting_no_preauth.kql) | T1558.004 | SecurityEvent (4768) | TGTs handed out without Kerberos pre-authentication, flagged when one source asks for several accounts or for RC4 |
 | [`Endpoint/ad_brute_force_and_lockouts.kql`](Endpoint/ad_brute_force_and_lockouts.kql) | T1110 | SecurityEvent (4625, 4740) | On-prem brute force or spraying, and the lockouts it caused |
 | [`Endpoint/ad_privileged_group_change.kql`](Endpoint/ad_privileged_group_change.kql) | T1098 | SecurityEvent (4728, 4732, 4756) | Someone being added to Domain Admins or another high-privilege group |
 | [`Email-and-Collaboration/inbox_rule_forwarding_or_hiding.kql`](Email-and-Collaboration/inbox_rule_forwarding_or_hiding.kql) | T1114.003, T1564.008 | OfficeActivity | New inbox rules or mailbox settings that forward, redirect or hide mail |
