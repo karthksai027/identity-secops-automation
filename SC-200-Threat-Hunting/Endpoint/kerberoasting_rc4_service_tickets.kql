@@ -10,23 +10,34 @@
 //               Pair with Identity-Security-Posture/Get-ADSecurityPostureSummary.ps1, which lists
 //               the Kerberoastable accounts that would be exposed.
 // Tuning      : Legacy apps may legitimately use RC4; baseline them and exclude.
+// Note        : SecurityEvent has no TicketEncryptionType column, so the 4769 fields are read
+//               from the EventData XML.
 // =====================================================================================
 let Lookback = 1d;
 let MinServices = 5;
 SecurityEvent
 | where TimeGenerated > ago(Lookback)
 | where EventID == 4769
-| where TicketEncryptionType == "0x17"          // RC4-HMAC
-| where Status == "0x0"                         // ticket issued
-| where ServiceName !endswith "$" and ServiceName !~ "krbtgt"
-| where TargetUserName !contains "$@"           // ignore computer accounts (4769 logs them as HOST$@DOMAIN)
+| extend EventXml = parse_xml(EventData)
+| mv-apply Field = EventXml.EventData.Data on (
+    summarize Fields = make_bag(bag_pack(tostring(Field["@Name"]), tostring(Field["#text"])))
+  )
+| extend TicketEncryption = tostring(Fields.TicketEncryptionType),
+         TicketStatus = tostring(Fields.Status),
+         Service = tostring(Fields.ServiceName),
+         RequestingAccount = tostring(Fields.TargetUserName),
+         ClientIP = trim_start(@"::ffff:", tostring(Fields.IpAddress))
+| where TicketEncryption == "0x17"              // RC4-HMAC
+| where TicketStatus == "0x0"                   // ticket issued
+| where Service !endswith "$" and Service !~ "krbtgt"
+| where RequestingAccount !contains "$@"        // ignore computer accounts (4769 logs them as HOST$@DOMAIN)
 | summarize
-    DistinctServices = dcount(ServiceName),
-    Services = make_set(ServiceName, 50),
+    DistinctServices = dcount(Service),
+    Services = make_set(Service, 50),
     Requests = count(),
     FirstSeen = min(TimeGenerated),
     LastSeen = max(TimeGenerated),
     DomainControllers = make_set(Computer, 5)
-    by RequestingAccount = TargetUserName, ClientIP = IpAddress, Window = bin(TimeGenerated, 1h)
+    by RequestingAccount, ClientIP, Window = bin(TimeGenerated, 1h)
 | where DistinctServices >= MinServices
 | order by DistinctServices desc

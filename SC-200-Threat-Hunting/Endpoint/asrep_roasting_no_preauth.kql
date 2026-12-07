@@ -1,0 +1,46 @@
+// =====================================================================================
+// Title       : AS-REP roasting - TGTs issued without Kerberos pre-authentication
+// Author      : Karthik (github.com/karthksai027)
+// MITRE ATT&CK: T1558.004 Steal or Forge Kerberos Tickets: AS-REP Roasting
+// Data source : SecurityEvent (domain controllers, Event ID 4768) via Azure Monitor Agent
+//               with "Common" or "All Events" collection. Microsoft Defender for Identity also
+//               detects this natively.
+// Description : Accounts with "Do not require Kerberos preauthentication" set will hand out a
+//               TGT to anyone who asks, and part of it is encrypted with the account's password
+//               hash, so it can be cracked offline like Kerberoasting. Event 4768 with
+//               PreAuthType 0 means a TGT was issued without pre-auth. One source asking for
+//               several of these, or asking for RC4, is the usual roasting pattern.
+//               Pair with Identity-Security-Posture/Get-ADSecurityPostureSummary.ps1 and fix the
+//               accounts rather than just alerting on them.
+// Tuning      : Some old apps or Linux/Kerberos clients need pre-auth disabled. List those
+//               accounts in KnownNoPreauthAccounts once you've confirmed them.
+// Note        : SecurityEvent has no PreAuthType column, so the 4768 fields are read from
+//               the EventData XML.
+// =====================================================================================
+let Lookback = 7d;
+let KnownNoPreauthAccounts = dynamic([]);   // e.g. dynamic(["svc-legacyapp"])
+SecurityEvent
+| where TimeGenerated > ago(Lookback)
+| where EventID == 4768
+| extend EventXml = parse_xml(EventData)
+| mv-apply Field = EventXml.EventData.Data on (
+    summarize Fields = make_bag(bag_pack(tostring(Field["@Name"]), tostring(Field["#text"])))
+  )
+| extend PreAuth = tostring(Fields.PreAuthType),
+         TgtStatus = tostring(Fields.Status),
+         TicketEncryption = tostring(Fields.TicketEncryptionType),
+         RequestedAccount = tostring(Fields.TargetUserName),
+         ClientIP = trim_start(@"::ffff:", tostring(Fields.IpAddress))
+| where PreAuth == "0" and TgtStatus == "0x0"    // TGT issued with no pre-authentication
+| where RequestedAccount !in~ (KnownNoPreauthAccounts)
+| summarize
+    Requests = count(),
+    DistinctAccounts = dcount(RequestedAccount),
+    Accounts = make_set(RequestedAccount, 50),
+    EncryptionTypes = make_set(TicketEncryption, 5),
+    FirstSeen = min(TimeGenerated),
+    LastSeen = max(TimeGenerated),
+    DomainControllers = make_set(Computer, 5)
+    by ClientIP
+| extend LikelyRoasting = DistinctAccounts > 1 or set_has_element(EncryptionTypes, "0x17")
+| order by LikelyRoasting desc, DistinctAccounts desc
