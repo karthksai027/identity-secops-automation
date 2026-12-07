@@ -1,6 +1,6 @@
 // =====================================================================================
 // Title       : Data loss prevention alerts by user, workload and policy
-// Author      : Karthik (github.com/karthksai027) - Karthik's Identity & SecOps Toolkit
+// Author      : Karthik (github.com/karthksai027)
 // MITRE ATT&CK: T1567 Exfiltration Over Web Service; T1048 Exfiltration Over Alternative Protocol
 // Data source : Microsoft Defender XDR advanced hunting - AlertInfo, AlertEvidence (Microsoft Purview DLP alerts)
 // Description : Purview DLP alerts flow into Defender XDR. One alert is usually a mistake; the same
