@@ -7,6 +7,9 @@ Notable changes to this repo. Newest first.
 - KQL headers: dropped the old "Identity & SecOps Toolkit" tag so they match the script headers.
 - `kerberoasting_rc4_service_tickets.kql`: computer accounts weren't being filtered out. Event 4769 logs them as `HOST$@DOMAIN`, so `endswith "$"` never matched.
 - `ad_privileged_group_change.kql`: removed Protected Users from the watched groups. Adding someone to it hardens the account, so it was just noise.
+- `kerberoasting_rc4_service_tickets.kql`: `SecurityEvent` has no `TicketEncryptionType` column, so the query never ran in Sentinel. It now reads the 4769 fields from the `EventData` XML.
+- Added `asrep_roasting_no_preauth.kql` (AS-REP roasting, event 4768).
+- Added `Compare-ADPrivilegedGroupSnapshot`, `Get-ADLapsBitLockerCoverage`, `Get-EntraConnectSyncError` and `Compare-EntraConditionalAccessExport`. Lab section for now: tested against sample data, not run at work yet.
 
 ## 2026-12-01
 

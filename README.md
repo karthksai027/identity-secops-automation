@@ -45,17 +45,20 @@ All of these are read-only except `Update-ScheduledTaskCredential.ps1`, which su
 
 Written while studying for SC-300 and SC-200. Most of it came out of a 30-day Microsoft 365 E5 trial and my own lab. **Not run in production. Test before you trust them.**
 
-A lot of this section was written with help from AI assistants while I was studying. I've run it in the lab, but treat it as study material rather than finished tools.
+A lot of this section was written with help from AI assistants while I was studying. I've run it in the lab, but treat it as study material rather than finished tools. The rows marked (new) were added in December 2026 and so far have only been tested against sample data, not a live domain or tenant.
 
 | Folder | What's in it |
 |---|---|
-| `SC-200-Threat-Hunting/` | 16 KQL hunting queries for Sentinel and Defender XDR (password spray, MFA fatigue, risky consent, Kerberoasting and more). See its own README. |
+| `SC-200-Threat-Hunting/` | 17 KQL hunting queries for Sentinel and Defender XDR (password spray, MFA fatigue, risky consent, Kerberoasting, AS-REP roasting and more). See its own README. |
 | `Defender-XDR/` | Incident triage, device health and a runner for advanced hunting queries. |
 | `Intune-Endpoint-Management/` | Device compliance and Autopilot enrolment report. |
 | `Purview-DLP/` | DLP policy coverage report. |
 | `M365-Security-Operations/` | Mailbox forwarding audit and a first-hour compromised-account checklist script. |
 | `Identity-Protocols/` | Offline decoders for JWTs and SAML responses, for SSO troubleshooting practice. |
 | `Entra-ID-Governance/` (extras) | `Get-EntraAppCredentialExpiry`, `Get-EntraRiskyAppPermission`, `Get-EntraAppRegistrationSecurityReport`, `Test-EntraTenantSecurityBaseline`. |
+| `Active-Directory-Governance/` (new) | `Compare-ADPrivilegedGroupSnapshot`: who was added to or removed from the privileged groups between two reports. |
+| `Endpoint-Asset-Inventory/` (new) | `Get-ADLapsBitLockerCoverage`: machines with no LAPS password, a LAPS password that isn't rotating, or no BitLocker key in AD. |
+| `Entra-ID-Governance/` (new) | `Get-EntraConnectSyncError` (sync errors like duplicate proxyAddresses, plus last sync time) and `Compare-EntraConditionalAccessExport` (what changed between two CA backups). |
 | `Cloud-Backup-Automation/` | A logged folder-to-S3 sync with `-DryRun`. |
 
 Notes I took on OAuth 2.0, OIDC and SAML are in `docs/OAuth-OIDC-SAML-Guide.md`.
