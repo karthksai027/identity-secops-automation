@@ -1,6 +1,6 @@
 // =====================================================================================
 // Title       : Device code flow and ROPC (password grant) sign-ins
-// Author      : Karthik (github.com/karthksai027) - Karthik's Identity & SecOps Toolkit
+// Author      : Karthik (github.com/karthksai027)
 // MITRE ATT&CK: T1528 Steal Application Access Token; T1110 Brute Force
 // Data source : SigninLogs (AuthenticationProtocol column)
 // Description : Two OAuth 2.0 flows are favourites for attackers because they skip the normal
