@@ -1,6 +1,6 @@
 // =====================================================================================
 // Title       : PowerShell downloading or running code from the internet
-// Author      : Karthik (github.com/karthksai027) - Karthik's Identity & SecOps Toolkit
+// Author      : Karthik (github.com/karthksai027)
 // MITRE ATT&CK: T1059.001 Command and Scripting Interpreter: PowerShell; T1105 Ingress Tool Transfer
 // Data source : Microsoft Defender XDR advanced hunting - DeviceProcessEvents (Defender for Endpoint)
 // Description : Most commodity malware and hands-on-keyboard attacks use PowerShell to pull a payload
