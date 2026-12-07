@@ -2,6 +2,12 @@
 
 Notable changes to this repo. Newest first.
 
+## 2026-12-07
+
+- KQL headers: dropped the old "Identity & SecOps Toolkit" tag so they match the script headers.
+- `kerberoasting_rc4_service_tickets.kql`: computer accounts weren't being filtered out. Event 4769 logs them as `HOST$@DOMAIN`, so `endswith "$"` never matched.
+- `ad_privileged_group_change.kql`: removed Protected Users from the watched groups. Adding someone to it hardens the account, so it was just noise.
+
 ## 2026-12-01
 
 - README: noted that much of the lab / SC-200 section was written with AI assistance.
