@@ -123,7 +123,7 @@ $runRows     = ($summary | ForEach-Object { "<tr><td>$($_.Report)</td><td>$($_.R
 $html = @"
 <html><head><meta charset='utf-8'><title>AD Governance Report</title>$style</head><body>
 <h1>Active Directory Governance Report</h1>
-<p>Generated $(Get-Date -Format 'yyyy-MM-dd HH:mm') by $([Environment]::UserName) with Karthik's Identity &amp; SecOps Toolkit. Detailed CSVs are in this folder.</p>
+<p>Generated $(Get-Date -Format 'yyyy-MM-dd HH:mm') by $([Environment]::UserName). Detailed CSVs are in this folder.</p>
 <h2>Key metrics</h2><table><tr><th>Metric</th><th>Value</th></tr>$metricRows</table>
 <h2>Security posture</h2><table><tr><th>Category</th><th>Check</th><th>Value</th><th>Status</th><th>Recommendation</th></tr>$postureRows</table>
 <h2>Run status</h2><table><tr><th>Report</th><th>Rows</th><th>Status</th><th>Error</th></tr>$runRows</table>
