@@ -4,6 +4,8 @@ Notable changes to this repo. Newest first.
 
 ## 2026-12-10
 
+- Added `tests/IdentityProtocols.Tests.ps1`: Pester tests for `ConvertFrom-JwtToken` and `ConvertFrom-SamlResponse`. Tokens are signed with a throwaway key inside the test, so it checks a good signature, a tampered payload, expired and no-MFA tokens, `alg none`, and SAML audience, Reply URL, expiry and unsigned-response warnings, all offline.
+- Added `docs/Sample-Output.md` with made-up example output from the inactive users, MFA strength and privileged group reports, and linked it from the README.
 - Added `tests/Compare.Tests.ps1`: Pester tests for `Compare-ADPrivilegedGroupSnapshot` and `Compare-EntraConditionalAccessExport`, run against small sample reports in CI. They check added, removed and changed members, a policy switched to report-only, exclusion groups in a different order, and that `modifiedDateTime` alone isn't reported as a change.
 - `Invoke-ADGovernanceReport`: the HTML footer still had the old toolkit name. Removed it to match the script headers.
 
