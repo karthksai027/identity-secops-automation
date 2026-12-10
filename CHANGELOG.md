@@ -2,6 +2,11 @@
 
 Notable changes to this repo. Newest first.
 
+## 2026-12-10
+
+- Added `tests/Compare.Tests.ps1`: Pester tests for `Compare-ADPrivilegedGroupSnapshot` and `Compare-EntraConditionalAccessExport`, run against small sample reports in CI. They check added, removed and changed members, a policy switched to report-only, exclusion groups in a different order, and that `modifiedDateTime` alone isn't reported as a change.
+- `Invoke-ADGovernanceReport`: the HTML footer still had the old toolkit name. Removed it to match the script headers.
+
 ## 2026-12-07
 
 - KQL headers: dropped the old "Identity & SecOps Toolkit" tag so they match the script headers.
