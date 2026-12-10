@@ -88,7 +88,7 @@ Install-Module Microsoft.Graph.Authentication -Scope CurrentUser
 .\Entra-ID-Governance\Get-EntraMfaStrengthReport.ps1
 ```
 
-Reports go to `.\Reports` as dated CSVs. For scheduled runs without stored passwords (certificate or gMSA), see `docs/Unattended-Authentication.md`.
+Reports go to `.\Reports` as dated CSVs. To see what they look like first, there's made-up example output in `docs/Sample-Output.md`. For scheduled runs without stored passwords (certificate or gMSA), see `docs/Unattended-Authentication.md`.
 
 ## A few things to know
 
