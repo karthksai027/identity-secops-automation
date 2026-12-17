@@ -106,8 +106,8 @@ Describe 'ConvertFrom-SamlResponse' {
 
         function Get-TestSamlResponse {
             param(
-                [string]$Audience = 'https://zoho.example.com/saml',
-                [string]$Recipient = 'https://zoho.example.com/acs',
+                [string]$Audience = 'https://app.example.com/saml',
+                [string]$Recipient = 'https://app.example.com/acs',
                 [datetime]$NotOnOrAfter = [DateTime]::UtcNow.AddMinutes(5),
                 [string]$StatusCode = 'urn:oasis:names:tc:SAML:2.0:status:Success'
             )
@@ -145,7 +145,7 @@ Describe 'ConvertFrom-SamlResponse' {
         $r = & $script -SamlMessage (ConvertTo-Base64Text (Get-TestSamlResponse))
         $r.Status | Should -Be 'Success'
         $r.NameId | Should -Be 'jdoe@contoso.com'
-        $r.Audience | Should -Be 'https://zoho.example.com/saml'
+        $r.Audience | Should -Be 'https://app.example.com/saml'
         $r.Claims.'http://schemas.microsoft.com/ws/2008/06/identity/claims/groups' | Should -Be 'g1; g2'
     }
 
@@ -158,12 +158,12 @@ Describe 'ConvertFrom-SamlResponse' {
     }
 
     It 'flags an Identifier (audience) mismatch' {
-        $r = & $script -SamlMessage (Get-TestSamlResponse) -ExpectedAudience 'https://zoho.example.com/other'
+        $r = & $script -SamlMessage (Get-TestSamlResponse) -ExpectedAudience 'https://app.example.com/other'
         $r.Warnings | Should -Match 'does not match expected'
     }
 
     It 'flags a Reply URL mismatch' {
-        $r = & $script -SamlMessage (Get-TestSamlResponse) -ExpectedReplyUrl 'https://zoho.example.com/wrong'
+        $r = & $script -SamlMessage (Get-TestSamlResponse) -ExpectedReplyUrl 'https://app.example.com/wrong'
         $r.Warnings | Should -Match 'Reply URL'
     }
 
