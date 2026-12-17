@@ -5,12 +5,12 @@
 .DESCRIPTION
     Orchestrates the individual scripts in this repository into one dated evidence folder:
 
-      Users inventory           Active-Directory-Governance\Get-ADUserInventory.ps1
-      Inactive users            Active-Directory-Governance\Get-ADInactiveUser.ps1
-      Stale disabled users      Active-Directory-Governance\Get-ADStaleDisabledUser.ps1
-      Privileged group members  Active-Directory-Governance\Get-ADPrivilegedGroupMember.ps1
-      Computer inventory        Endpoint-Asset-Inventory\Get-ADComputerInventory.ps1
-      Security posture          Identity-Security-Posture\Get-ADSecurityPostureSummary.ps1
+      Users inventory           Active-Directory\Get-ADUserInventory.ps1
+      Inactive users            Active-Directory\Get-ADInactiveUser.ps1
+      Stale disabled users      Active-Directory\Get-ADStaleDisabledUser.ps1
+      Privileged group members  Active-Directory\Get-ADPrivilegedGroupMember.ps1
+      Computer inventory        Active-Directory\Get-ADComputerInventory.ps1
+      Security posture          Active-Directory\Get-ADSecurityPostureSummary.ps1
 
     Produces a CSV per report plus Summary.html for managers and auditors.
     Schedule monthly under a gMSA with Task Scheduler.
@@ -66,12 +66,12 @@ $common = @{ OutputDirectory = $runFolder }
 if ($Server) { $common.Server = $Server }
 
 $jobs = [ordered]@{
-    'User inventory'           = @{ Path = 'Active-Directory-Governance\Get-ADUserInventory.ps1';         Args = @{} }
-    'Inactive users'           = @{ Path = 'Active-Directory-Governance\Get-ADInactiveUser.ps1';          Args = @{ DaysInactive = $InactiveDays } }
-    'Stale disabled users'     = @{ Path = 'Active-Directory-Governance\Get-ADStaleDisabledUser.ps1';     Args = @{ DaysDisabled = $DisabledDays } }
-    'Privileged group members' = @{ Path = 'Active-Directory-Governance\Get-ADPrivilegedGroupMember.ps1'; Args = @{ InactiveDays = $InactiveDays } }
-    'Computer inventory'       = @{ Path = 'Endpoint-Asset-Inventory\Get-ADComputerInventory.ps1';        Args = @{ StaleDays = $StaleComputerDays } }
-    'Security posture'         = @{ Path = 'Identity-Security-Posture\Get-ADSecurityPostureSummary.ps1';  Args = @{ InactiveDays = $InactiveDays } }
+    'User inventory'           = @{ Path = 'Active-Directory\Get-ADUserInventory.ps1';        Args = @{} }
+    'Inactive users'           = @{ Path = 'Active-Directory\Get-ADInactiveUser.ps1';         Args = @{ DaysInactive = $InactiveDays } }
+    'Stale disabled users'     = @{ Path = 'Active-Directory\Get-ADStaleDisabledUser.ps1';    Args = @{ DaysDisabled = $DisabledDays } }
+    'Privileged group members' = @{ Path = 'Active-Directory\Get-ADPrivilegedGroupMember.ps1'; Args = @{ InactiveDays = $InactiveDays } }
+    'Computer inventory'       = @{ Path = 'Active-Directory\Get-ADComputerInventory.ps1';    Args = @{ StaleDays = $StaleComputerDays } }
+    'Security posture'         = @{ Path = 'Active-Directory\Get-ADSecurityPostureSummary.ps1'; Args = @{ InactiveDays = $InactiveDays } }
 }
 
 $results = @{}

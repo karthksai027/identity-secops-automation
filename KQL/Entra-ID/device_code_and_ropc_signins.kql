@@ -14,7 +14,7 @@
 // Tuning      : Once you know your legitimate device code users, block the flow for everyone else
 //               with the Conditional Access "Authentication flows" condition.
 // Response    : Unexpected success = revoke sessions and investigate
-//               (M365-Security-Operations\Invoke-CompromisedAccountResponse.ps1).
+//               (M365-Security\Invoke-CompromisedAccountResponse.ps1).
 // =====================================================================================
 let DetectionWindow = 7d;
 let BaselineWindow = 30d;

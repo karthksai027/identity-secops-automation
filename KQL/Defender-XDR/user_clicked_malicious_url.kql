@@ -9,7 +9,7 @@
 //               reset and whose sessions to revoke first.
 // Tuning      : Add ThreatTypes "Spam" if you want the wider list.
 // Response    : For IsClickedThrough = true, reset the password, revoke sessions and check sign-ins
-//               (M365-Security-Operations\Invoke-CompromisedAccountResponse.ps1).
+//               (M365-Security\Invoke-CompromisedAccountResponse.ps1).
 // =====================================================================================
 let Lookback = 7d;
 let ThreatMail = EmailEvents

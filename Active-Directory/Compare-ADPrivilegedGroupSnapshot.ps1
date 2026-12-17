@@ -38,7 +38,7 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Input       : CSV reports from Active-Directory-Governance\Get-ADPrivilegedGroupMember.ps1
+    Input       : CSV reports from Active-Directory\Get-ADPrivilegedGroupMember.ps1
 
 .LINK
     https://github.com/karthksai027/identity-secops-automation

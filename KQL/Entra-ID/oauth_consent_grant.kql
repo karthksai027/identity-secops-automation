@@ -8,7 +8,7 @@
 //               whether it was admin (tenant-wide) consent, and flags high-risk scopes.
 // Response    : Revoke the grant (Remove-MgOauth2PermissionGrant), disable the service principal,
 //               and check the app's activity. Cross-check with
-//               Entra-ID-Governance/Get-EntraRiskyAppPermission.ps1.
+//               Entra-ID/Get-EntraRiskyAppPermission.ps1.
 // =====================================================================================
 let Lookback = 30d;
 let HighRiskScopes = dynamic([

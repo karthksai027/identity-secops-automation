@@ -6,7 +6,7 @@
 // Description : Purview DLP alerts flow into Defender XDR. One alert is usually a mistake; the same
 //               person tripping DLP again and again, across email, SharePoint and endpoint, is worth a
 //               conversation or an insider risk review. This rolls DLP alerts up per user.
-// Tuning      : Raise MinAlerts for large tenants. Pair with Purview-DLP\Get-PurviewDlpPolicyReport.ps1
+// Tuning      : Raise MinAlerts for large tenants. Pair with M365-Security\Get-PurviewDlpPolicyReport.ps1
 //               to see which policies are still in test mode and therefore not alerting.
 // =====================================================================================
 let Lookback = 30d;

@@ -14,7 +14,7 @@ BeforeAll {
 Describe 'Compare-ADPrivilegedGroupSnapshot' {
 
     BeforeAll {
-        $script = Join-Path $repoRoot 'Active-Directory-Governance/Compare-ADPrivilegedGroupSnapshot.ps1'
+        $script = Join-Path $repoRoot 'Active-Directory/Compare-ADPrivilegedGroupSnapshot.ps1'
         $header = '"Group","MemberName","SamAccountName","ObjectClass","Enabled","Findings","DistinguishedName"'
 
         $oldCsv = Join-Path $TestDrive 'old.csv'
@@ -68,7 +68,7 @@ Describe 'Compare-ADPrivilegedGroupSnapshot' {
 Describe 'Compare-EntraConditionalAccessExport' {
 
     BeforeAll {
-        $script = Join-Path $repoRoot 'Entra-ID-Governance/Compare-EntraConditionalAccessExport.ps1'
+        $script = Join-Path $repoRoot 'Entra-ID/Compare-EntraConditionalAccessExport.ps1'
 
         $oldDir = Join-Path $TestDrive 'ConditionalAccess_20261101_0900'
         $newDir = Join-Path $TestDrive 'ConditionalAccess_20261201_0900'

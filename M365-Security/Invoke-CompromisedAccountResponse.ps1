@@ -3,30 +3,15 @@
     Incident response playbook for a suspected compromised Entra ID account: collect evidence, then (optionally) contain.
 
 .DESCRIPTION
-    The first hour of a compromised-account response, as a script I can run instead of
-    working from a checklist. Safe by default: without switches it only
-    collects evidence.
+    The first hour of a compromised-account response, as a script instead of a checklist.
+    Without switches it only collects evidence (profile, roles, sign-ins, authentication
+    methods, audit events and risk state) as JSON in a case folder.
 
-    Evidence (always, read-only) - saved as JSON in a case folder:
-      - User profile, sync state, assigned roles
-      - Sign-in logs for the last -LookbackDays (IP, location, app, client, result, risk)
-      - Registered authentication methods (look for methods the user did not add)
-      - Directory audit events initiated by the user (app consents, MFA changes, role changes)
-      - Identity Protection risk state (Entra ID P2)
-      - Optional: mailbox forwarding and inbox rules (-IncludeMailbox)
+    -Contain blocks sign-in and revokes sessions, asking before each step. For synced users,
+    add -DisableOnPremises: a cloud-only block gets overwritten by the next sync.
 
-    Containment (only with -Contain, each step asks for confirmation unless -Confirm:$false):
-      1. Block sign-in (accountEnabled = false). For synced accounts the on-premises AD account
-         is disabled instead when -DisableOnPremises is used, because cloud changes are
-         overwritten by sync.
-      2. Revoke all refresh tokens and session cookies (revokeSignInSessions).
-      3. Confirm the user as compromised in Identity Protection (-ConfirmCompromised, P2),
-         which raises user risk to High and feeds risk-based Conditional Access.
-      4. Disable forwarding inbox rules and remove mailbox forwarding (-RemediateMailbox).
-
-    After the script: reset the password (twice for synced accounts), review and remove
-    unknown MFA methods, review app consents from the audit evidence, and hunt for the
-    attacker IPs across the tenant with the KQL in SC-200-Threat-Hunting.
+    Afterwards: reset the password (twice for synced accounts), remove MFA methods the user
+    didn't add, review app consents, and hunt for the attacker IPs with KQL\Entra-ID\*.kql.
 
 .PARAMETER UserPrincipalName
     The suspected compromised account.
@@ -35,10 +20,11 @@
     Days of sign-in and audit history to collect. Default: 7 (max 30 for sign-in logs).
 
 .PARAMETER Contain
-    Perform containment steps 1 and 2.
+    Block sign-in (accountEnabled = false) and revoke all refresh tokens and session cookies.
 
 .PARAMETER ConfirmCompromised
-    Also mark the user as confirmed compromised in Identity Protection.
+    Also mark the user as confirmed compromised in Identity Protection (P2). This raises user
+    risk to High, so risk-based Conditional Access applies.
 
 .PARAMETER DisableOnPremises
     For synced users, disable the on-premises AD account (requires the ActiveDirectory module).
@@ -300,7 +286,7 @@ Next steps (manual):
  2. Review authenticationMethods.json - delete any MFA method the user did not register.
  3. Review directoryAudits.json for app consents, new MFA methods, role or policy changes made by the account.
  4. Review signIns_summary.csv - block attacker IPs with a Named Location + Conditional Access, then hunt for
-    the same IPs across all users (SC-200-Threat-Hunting\Identity\*.kql).
+    the same IPs across all users (KQL\Entra-ID\*.kql).
  5. Check the user's devices in Defender for Endpoint / Intune for token theft or malware.
  6. Re-enable the account only after the user re-registers MFA (issue a Temporary Access Pass).
  7. Document timeline and root cause; feed IOCs to Sentinel threat intelligence.

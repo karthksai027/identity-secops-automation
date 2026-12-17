@@ -1,6 +1,6 @@
 # OAuth 2.0, OpenID Connect and SAML: my working notes
 
-These are the notes I keep for troubleshooting sign-in and app integration problems in Microsoft Entra ID. The scripts in `Identity-Protocols` and `Entra-ID-Governance` are built around them.
+These are the notes I keep for troubleshooting sign-in and app integration problems in Microsoft Entra ID. The scripts in `Entra-ID` are built around them.
 
 ## The three protocols in one table
 
@@ -25,7 +25,7 @@ Rule of thumb: **ID tokens are for the app, access tokens are for the API.** An 
 | Implicit | Old SPAs (tokens returned in the URL) | **No.** Replaced by auth code + PKCE |
 | ROPC (password grant) | Legacy apps that post the password directly | **No.** No MFA, no CA prompts, a favourite of password spray |
 
-How to spot them: `Get-EntraAppRegistrationSecurityReport.ps1` flags apps with implicit or public client flows switched on, and `SC-200-Threat-Hunting/Identity/device_code_and_ropc_signins.kql` shows who actually uses device code and ROPC.
+How to spot them: `Get-EntraAppRegistrationSecurityReport.ps1` flags apps with implicit or public client flows switched on, and `KQL/Entra-ID/device_code_and_ropc_signins.kql` shows who actually uses device code and ROPC.
 
 ## Token claims worth knowing
 
@@ -43,7 +43,7 @@ How to spot them: `Get-EntraAppRegistrationSecurityReport.ps1` flags apps with i
 | `idtyp` | `app` or `user` (if the optional claim is enabled) | Tells app-only from delegated |
 | `exp` / `nbf` / `iat` | Expiry, not before, issued at (Unix time) | Clock skew and expired-token errors |
 
-Decode a token with `Identity-Protocols/ConvertFrom-JwtToken.ps1` (add `-VerifySignature` to check it against the issuer's keys). Microsoft Graph access tokens can't be verified by anyone but Graph, by design.
+Decode a token with `Entra-ID/ConvertFrom-JwtToken.ps1` (add `-VerifySignature` to check it against the issuer's keys). Microsoft Graph access tokens can't be verified by anyone but Graph, by design.
 
 ## SAML terms, mapped to the Entra ID portal
 
@@ -57,7 +57,7 @@ Decode a token with `Identity-Protocols/ConvertFrom-JwtToken.ps1` (add `-VerifyS
 | RequestedAuthnContext | (comes from the app) | App demands a sign-in method the user didn't use: AADSTS75011 |
 | Sign-on URL / RelayState | Sign on URL / Relay State | Wrong deep link after sign-in |
 
-Troubleshoot with `Identity-Protocols/ConvertFrom-SamlResponse.ps1` (paste the SAMLResponse from the browser) and `Identity-Protocols/Test-SamlFederationMetadata.ps1` (check the certificates on either side). `Entra-ID-Governance/Get-EntraSsoAppReport.ps1` finds SAML certificates that are about to expire across the tenant.
+Troubleshoot with `Entra-ID/ConvertFrom-SamlResponse.ps1` (paste the SAMLResponse from the browser) and `Entra-ID/Test-SamlFederationMetadata.ps1` (check the certificates on either side). `Entra-ID/Get-EntraSsoAppReport.ps1` finds SAML certificates that are about to expire across the tenant.
 
 ## Error codes I see most
 

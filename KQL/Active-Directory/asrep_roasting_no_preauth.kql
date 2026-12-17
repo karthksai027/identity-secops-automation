@@ -10,7 +10,7 @@
 //               hash, so it can be cracked offline like Kerberoasting. Event 4768 with
 //               PreAuthType 0 means a TGT was issued without pre-auth. One source asking for
 //               several of these, or asking for RC4, is the usual roasting pattern.
-//               Pair with Identity-Security-Posture/Get-ADSecurityPostureSummary.ps1 and fix the
+//               Pair with Active-Directory/Get-ADSecurityPostureSummary.ps1 and fix the
 //               accounts rather than just alerting on them.
 // Tuning      : Some old apps or Linux/Kerberos clients need pre-auth disabled. List those
 //               accounts in KnownNoPreauthAccounts once you've confirmed them.

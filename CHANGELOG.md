@@ -2,21 +2,27 @@
 
 Notable changes to this repo. Newest first.
 
+## 2026-12-17
+
+- Flattened the folders: `Active-Directory/`, `Entra-ID/`, `M365-Security/`, `KQL/` and `Utilities/` replace the 12 old ones. The old `SC-200-Threat-Hunting/Endpoint/` was all domain controller queries, so it's now `KQL/Active-Directory/`.
+- Shortened the help in `Invoke-CompromisedAccountResponse` and reworded the KQL README.
+- Shortened the older entries in this changelog.
+
 ## 2026-12-10
 
-- Added `tests/IdentityProtocols.Tests.ps1`: Pester tests for `ConvertFrom-JwtToken` and `ConvertFrom-SamlResponse`. Tokens are signed with a throwaway key inside the test, so it checks a good signature, a tampered payload, expired and no-MFA tokens, `alg none`, and SAML audience, Reply URL, expiry and unsigned-response warnings, all offline.
-- Added `docs/Sample-Output.md` with made-up example output from the inactive users, MFA strength and privileged group reports, and linked it from the README.
-- Added `tests/Compare.Tests.ps1`: Pester tests for `Compare-ADPrivilegedGroupSnapshot` and `Compare-EntraConditionalAccessExport`, run against small sample reports in CI. They check added, removed and changed members, a policy switched to report-only, exclusion groups in a different order, and that `modifiedDateTime` alone isn't reported as a change.
-- `Invoke-ADGovernanceReport`: the HTML footer still had the old toolkit name. Removed it to match the script headers.
+- Added Pester tests for the JWT and SAML decoders. They sign tokens with a throwaway key, so they run offline.
+- Added `docs/Sample-Output.md` (made-up example output from three of the reports).
+- Added Pester tests for the two compare scripts, run against small sample reports in CI.
+- Removed the old toolkit name from the `Invoke-ADGovernanceReport` HTML footer.
 
 ## 2026-12-07
 
-- KQL headers: dropped the old "Identity & SecOps Toolkit" tag so they match the script headers.
+- Dropped the old toolkit name from the KQL headers.
 - `kerberoasting_rc4_service_tickets.kql`: computer accounts weren't being filtered out. Event 4769 logs them as `HOST$@DOMAIN`, so `endswith "$"` never matched.
-- `ad_privileged_group_change.kql`: removed Protected Users from the watched groups. Adding someone to it hardens the account, so it was just noise.
+- `ad_privileged_group_change.kql`: stopped watching Protected Users. Adding someone there hardens the account, so it was just noise.
 - `kerberoasting_rc4_service_tickets.kql`: `SecurityEvent` has no `TicketEncryptionType` column, so the query never ran in Sentinel. It now reads the 4769 fields from the `EventData` XML.
 - Added `asrep_roasting_no_preauth.kql` (AS-REP roasting, event 4768).
-- Added `Compare-ADPrivilegedGroupSnapshot`, `Get-ADLapsBitLockerCoverage`, `Get-EntraConnectSyncError` and `Compare-EntraConditionalAccessExport`. Lab section for now: tested against sample data, not run at work yet.
+- Added `Compare-ADPrivilegedGroupSnapshot`, `Get-ADLapsBitLockerCoverage`, `Get-EntraConnectSyncError` and `Compare-EntraConditionalAccessExport` (lab section; only tested against sample data so far).
 
 ## 2026-12-01
 

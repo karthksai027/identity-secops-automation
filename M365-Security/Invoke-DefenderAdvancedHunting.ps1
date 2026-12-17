@@ -7,7 +7,7 @@
     be scripted, scheduled, or run across a whole folder of queries in one go.
 
     Pass a query with -Query, or point -Path at one or more .kql files (for example the queries in
-    SC-200-Threat-Hunting\Defender-XDR). Comment lines are fine; they're sent as part of the query.
+    KQL\Defender-XDR). Comment lines are fine; they're sent as part of the query.
     Each query's results are written to their own CSV and returned as objects.
 
     Advanced hunting covers 30 days of data and returns up to 100,000 rows per query.
@@ -31,7 +31,7 @@
     .\Invoke-DefenderAdvancedHunting.ps1 -Query 'DeviceInfo | summarize arg_max(Timestamp, *) by DeviceId | count'
 
 .EXAMPLE
-    .\Invoke-DefenderAdvancedHunting.ps1 -Path ..\SC-200-Threat-Hunting\Defender-XDR\*.kql -Verbose
+    .\Invoke-DefenderAdvancedHunting.ps1 -Path ..\KQL\Defender-XDR\*.kql -Verbose
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)

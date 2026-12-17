@@ -14,7 +14,7 @@ BeforeAll {
 Describe 'ConvertFrom-JwtToken' {
 
     BeforeAll {
-        $script = Join-Path $repoRoot 'Identity-Protocols/ConvertFrom-JwtToken.ps1'
+        $script = Join-Path $repoRoot 'Entra-ID/ConvertFrom-JwtToken.ps1'
 
         function ConvertTo-Base64Url { param([byte[]]$Bytes) [Convert]::ToBase64String($Bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_') }
         function ConvertTo-B64Json { param($Object) ConvertTo-Base64Url ([Text.Encoding]::UTF8.GetBytes(($Object | ConvertTo-Json -Compress -Depth 5))) }
@@ -102,7 +102,7 @@ Describe 'ConvertFrom-JwtToken' {
 Describe 'ConvertFrom-SamlResponse' {
 
     BeforeAll {
-        $script = Join-Path $repoRoot 'Identity-Protocols/ConvertFrom-SamlResponse.ps1'
+        $script = Join-Path $repoRoot 'Entra-ID/ConvertFrom-SamlResponse.ps1'
 
         function Get-TestSamlResponse {
             param(

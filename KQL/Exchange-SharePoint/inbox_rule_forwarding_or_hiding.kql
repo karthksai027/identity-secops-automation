@@ -8,7 +8,7 @@
 //               email compromise persistence step. Rules created in Outlook desktop appear as
 //               "UpdateInboxRules" with a different payload and are listed separately.
 // Response    : Disable the rule, check the creating IP against SigninLogs, and run
-//               M365-Security-Operations/Get-MailboxForwardingAudit.ps1 tenant-wide.
+//               M365-Security/Get-MailboxForwardingAudit.ps1 tenant-wide.
 // =====================================================================================
 let Lookback = 7d;
 let SuspiciousKeys = dynamic(["ForwardTo", "RedirectTo", "ForwardAsAttachmentTo", "ForwardingSmtpAddress",

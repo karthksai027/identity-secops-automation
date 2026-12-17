@@ -39,7 +39,7 @@
 
 .NOTES
     Author      : Karthik (github.com/karthksai027)
-    Input       : Export folders from Entra-ID-Governance\Export-EntraConditionalAccessPolicy.ps1
+    Input       : Export folders from Entra-ID\Export-EntraConditionalAccessPolicy.ps1
 
 .LINK
     https://github.com/karthksai027/identity-secops-automation

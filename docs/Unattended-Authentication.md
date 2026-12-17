@@ -15,7 +15,7 @@ When I run these by hand, I sign in with my own admin account and `Connect-MgGra
 
 ```powershell
 Connect-MgGraph -ClientId '<app-id>' -TenantId '<tenant-id>' -CertificateThumbprint '<thumbprint>' -NoWelcome
-.\Entra-ID-Governance\Get-EntraStaleAccount.ps1 -OutputDirectory 'D:\Reports'
+.\Entra-ID\Get-EntraStaleAccount.ps1 -OutputDirectory 'D:\Reports'
 ```
 
 The scripts notice you're already connected and skip their own sign-in.
@@ -44,7 +44,7 @@ New-ADServiceAccount -Name svc-idreports -DNSHostName svc-idreports.contoso.com 
 
 # On the reporting server
 Install-ADServiceAccount svc-idreports
-.\Windows-Server-Operations\Update-ScheduledTaskCredential.ps1 -TaskName 'AD Governance Monthly' -GmsaAccount 'CONTOSO\svc-idreports$'
+.\Active-Directory\Update-ScheduledTaskCredential.ps1 -TaskName 'AD Governance Monthly' -GmsaAccount 'CONTOSO\svc-idreports$'
 ```
 
 ## AWS

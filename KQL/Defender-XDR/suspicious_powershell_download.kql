@@ -10,7 +10,7 @@
 // Tuning      : Exclude known management tools (Intune, SCCM, RMM agents) by InitiatingProcessFileName
 //               or by a known script path once you've baselined your environment.
 // Response    : Isolate the device from the Defender portal if the parent is Office, a browser or wscript.
-// Run it      : Defender portal > Hunting > Advanced hunting, or Defender-XDR\Invoke-DefenderAdvancedHunting.ps1
+// Run it      : Defender portal > Hunting > Advanced hunting, or M365-Security\Invoke-DefenderAdvancedHunting.ps1
 // =====================================================================================
 let Lookback = 7d;
 let CradlePatterns = dynamic(["DownloadString", "DownloadFile", "DownloadData", "Invoke-WebRequest", "iwr", "Invoke-RestMethod",

@@ -5,7 +5,7 @@
 // Data source : SecurityEvent (domain controllers) - 4728 global, 4732 local, 4756 universal group member added
 // Description : Any change to Domain Admins, Enterprise Admins and the other Tier 0 groups
 //               should be rare and pre-approved. Run as a near-real-time analytics rule.
-//               Complements Active-Directory-Governance/Get-ADPrivilegedGroupMember.ps1 (state)
+//               Complements Active-Directory/Get-ADPrivilegedGroupMember.ps1 (state)
 //               with change detection (events).
 // =====================================================================================
 let Lookback = 7d;

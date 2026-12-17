@@ -10,7 +10,7 @@
 // Tuning      : MinPrompts 5 is a reasonable start. Number matching in Microsoft Authenticator
 //               reduces (but does not eliminate) this risk.
 // Response    : If ApprovedAfterPrompts is true, treat as compromised: run
-//               M365-Security-Operations/Invoke-CompromisedAccountResponse.ps1.
+//               M365-Security/Invoke-CompromisedAccountResponse.ps1.
 // =====================================================================================
 let Lookback = 1d;
 let MinPrompts = 5;
