@@ -6,7 +6,7 @@ Columns are trimmed to the useful ones here. The CSVs have a few more (Distingui
 
 ## Get-ADInactiveUser
 
-`AD_InactiveUsers_90d_20261201_0915.csv`, sorted by days since logon. The consultant accounts at the top are the usual finding: the project ended but the exit never reached IT.
+`AD_InactiveUsers_90d_20261201_0915.csv`, sorted by days since logon. Accounts like the ones at the top are the usual finding: the person left but IT was never told.
 
 | Name | SamAccountName | Department | LastLogonDate | DaysSinceLogon | NeverLoggedOn | PasswordLastSet |
 |---|---|---|---|---|---|---|
