@@ -7,7 +7,7 @@ I'm an IT Administrator at a ~200-person engineering consultancy. We run hybrid 
 I passed **SC-300** (Identity and Access Administrator) and I'm studying for **SC-200** now, so the repo has two parts:
 
 1. **Scripts I use at work.** I run these against our real AD and Entra tenant.
-2. **Lab / SC-200 study.** Things I wrote while studying. They've been run in a lab or a trial tenant, not in production. They're clearly marked below so nobody mistakes them for battle-tested tools.
+2. **Lab / SC-200 study.** Things I wrote while studying. They've been run in a lab or a trial tenant, not in production. They're clearly marked below so nobody mistakes them for scripts I use at work.
 
 ---
 
