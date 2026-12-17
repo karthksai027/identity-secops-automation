@@ -2,7 +2,7 @@
 
 PowerShell (and some KQL) I use to keep an eye on Active Directory and Microsoft Entra ID.
 
-I'm an IT Administrator at a ~200-person engineering consultancy. We run hybrid identity: on-prem AD synced to Entra ID with Entra Connect. Project consultants join and leave all the time, so most of my week is joiners and leavers, access reviews, and making sure nothing gets left behind. These scripts started as a messy folder on my desktop that I used for exactly that. This repo is the cleaned-up version.
+I'm an IT Administrator at a mid-sized company. We run hybrid identity: on-prem AD synced to Entra ID. People join and leave all the time, so most of my week is joiners and leavers, access reviews, and making sure nothing gets left behind. These scripts started as a messy folder on my desktop that I used for exactly that. This repo is the cleaned-up version.
 
 I passed **SC-300** (Identity and Access Administrator) and I'm studying for **SC-200** now, so the repo has two parts:
 
@@ -28,9 +28,9 @@ I passed **SC-300** (Identity and Access Administrator) and I'm studying for **S
 
 | Script | What I use it for |
 |---|---|
-| `Active-Directory/Get-ADInactiveUser.ps1` | Enabled accounts with no logon in 90 days. Mostly consultants whose exit never reached IT. |
+| `Active-Directory/Get-ADInactiveUser.ps1` | Enabled accounts with no logon in 90 days, so I can check whether the person has left. |
 | `Active-Directory/Get-ADStaleDisabledUser.ps1` | Accounts disabled months ago but still sitting in groups. |
-| `Active-Directory/Get-ADUserInventory.ps1` | Full user export I compare against the HR list (Keka) during access reviews. |
+| `Active-Directory/Get-ADUserInventory.ps1` | Full user export I compare against the HR list during access reviews. |
 | `Active-Directory/Get-ADPrivilegedGroupMember.ps1` | Who's in Domain Admins and the other high-privilege groups, including through nested groups. |
 | `Active-Directory/Invoke-ADGovernanceReport.ps1` | Runs the reports above and builds one HTML summary for the quarterly review. |
 | `Active-Directory/Get-ADSecurityPostureSummary.ps1` | Quick OK / Review / Risk checks on the domain (password policy, krbtgt age, Kerberoastable accounts and so on). |
@@ -42,11 +42,11 @@ I passed **SC-300** (Identity and Access Administrator) and I'm studying for **S
 
 | Script | What I use it for |
 |---|---|
-| `Entra-ID/Get-EntraMfaStrengthReport.ps1` | Who has strong MFA, who's still on SMS, who has nothing. I used this while rolling MFA out to 100% of users. |
+| `Entra-ID/Get-EntraMfaStrengthReport.ps1` | Who has strong MFA, who's on SMS or voice, and who has none. I used it to track our MFA rollout. |
 | `Entra-ID/Get-EntraPrivilegedRoleReport.ps1` | Admin role assignments, including PIM-eligible ones. Flags standing Global Admin access. |
 | `Entra-ID/Get-EntraStaleAccount.ps1` | Members and guests who haven't signed in, and licences we're paying for on inactive accounts. |
 | `Entra-ID/Export-EntraConditionalAccessPolicy.ps1` | Backs up our Conditional Access policies to JSON before I change anything. |
-| `Entra-ID/Get-EntraSsoAppReport.ps1` | Checks our SSO apps (Zoho on SAML, Keka on OIDC): certificate expiry, owners, whether assignment is required. |
+| `Entra-ID/Get-EntraSsoAppReport.ps1` | Checks our SAML and OIDC apps: certificate expiry, owners, whether assignment is required. |
 
 All of these are read-only except `Update-ScheduledTaskCredential.ps1`, which supports `-WhatIf`.
 
